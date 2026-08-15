@@ -4,9 +4,9 @@ $jawsdb_url = getenv('JAWSDB_MARIA_URL') ?: getenv('JAWSDB_URL');
 
 if ($jawsdb_url) {
     $dbparts = parse_url($jawsdb_url);
-    $hostname = $dbparts['qz8si2yulh3i7gl3.cbetxkdyhwsb.us-east-1.rds.amazonaws.com'];
-    $username = $dbparts['scc73ahhz6udeiqg'];
-    $password = $dbparts['ioachfswug3ff3ea'];
+    $hostname = $dbparts['host'];
+    $username = $dbparts['user'];
+    $password = $dbparts['pass'];
     $database = ltrim($dbparts['path'], '/');
 } else {
     // Pengaturan lokal laptop
