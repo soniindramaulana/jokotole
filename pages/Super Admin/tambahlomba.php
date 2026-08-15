@@ -110,7 +110,7 @@
                         <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
+                            <a href="Dashboard_SuperAdmin.php" class="nav-link">
                                 <i class="nav-icon fas fa-tachometer-alt"></i>
                                 <p>
                                     Dashboard
@@ -126,7 +126,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="Merchandise.php" class="nav-link">
+                            <a href="Kelola_Merchandise.php" class="nav-link">
                                 <i class="nav-icon fas fa-shopping-cart "></i>
                                 <p>
                                     Merchandise
@@ -158,6 +158,62 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a href="Pesan.php" class="nav-link">
+                                <i class="nav-icon fas fa-envelope "></i>
+                                <p>
+                                    Kotak Masuk
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="Verifikasi.php" class="nav-link">
+                                <i class="nav-icon fas fa-money-check-alt"></i>
+                                <p>
+                                    Verifikasi Pembayaran
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="Materi.php" class="nav-link">
+                                <i class="nav-icon fas fa-chalkboard-teacher"></i>
+                                <p>
+                                    Materi
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="Verifikasi_Pendaftaran.php" class="nav-link">
+                                <i class="nav-icon fas fa-user-plus"></i>
+                                <p>
+                                    Verifikasi Pendaftaran
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="galeriprestasi.php" class="nav-link">
+                                <i class="nav-icon fas fa-trophy"></i>
+                                <p>
+                                    Galeri Prestasi
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="spp.php" class="nav-link">
+                                <i class="nav-icon fas fa-receipt"></i>
+                                <p>
+                                    Informasi SPP
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="strukturorganisasi.php" class="nav-link">
+                                <i class="nav-icon 	fas fa-sitemap"></i>
+                                <p>
+                                    Struktur Organisasi
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a href="beritaagenda_SuperAdmin.php" class="nav-link">
                                 <i class=" nav-icon fa fa-newspaper-o"></i>
                                 <p>
@@ -166,9 +222,9 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="rekomendasilomba_SuperAdmin.php" class="nav-link active" style="background-color: #818992;">
+                            <a href="rekomendasilomba_SuperAdmin.php" class="nav-link">
                                 <i>
-                                    <i class=" nav-icon fa fa-handshake-o"></i>
+                                    <i class="nav-icon fa fa-handshake-o"></i>
                                 </i>
                                 <p>
                                     Rekomendasi Lomba
@@ -177,6 +233,24 @@
                         </li>
                         <li class="nav-item">
                             <a href="Inventaris.php" class="nav-link">
+                                <i>
+                                    <i class="nav-icon fa fa-trophy"></i>
+                                </i>
+                                <p>
+                                    Pengajuan Lomba
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="Pengaturan.php" class="nav-link">
+                                <i class="nav-icon fas fa-cog"></i>
+                                <p>
+                                    Pengaturan
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../logout.php" class="nav-link">
                                 <i class="nav-icon fas fa fa-sign-out"></i>
                                 <p>
                                     Logout

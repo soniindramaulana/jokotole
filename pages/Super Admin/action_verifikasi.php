@@ -1,6 +1,6 @@
 <?php
 // Menghubungkan dengan database
-include "../config.php";
+$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
 
 // Cek apakah ada parameter 'id_edit' dalam URL
 if (isset($_GET['id_edit'])) {
@@ -10,7 +10,7 @@ if (isset($_GET['id_edit'])) {
     $query = "UPDATE aktor SET status = 'tetap' WHERE id_aktor = $id_aktor";
     $result = mysqli_query($koneksi, $query);
 
-    if($result){
+    if ($result) {
         header("location: verifikasi.php");
     }
 }
@@ -23,8 +23,7 @@ if (isset($_GET['id_hapus'])) {
     $hapus_data = "DELETE FROM aktor WHERE id_aktor='$id' ";
     $hasil = mysqli_query($koneksi, $hapus_data);
 
-    if($hasil){
+    if ($hasil) {
         header("location: verifikasi.php");
     }
 }
-?>

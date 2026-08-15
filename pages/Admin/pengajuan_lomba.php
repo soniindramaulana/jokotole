@@ -9,6 +9,17 @@ if (isset($_SESSION['pesantambah'])) { ?>
     unset($_SESSION['pesantambah']); // Hapus pesan dari session
 }
 ?>
+
+<?php
+if (!isset($_SESSION['nama']) && !isset($_SESSION['id_aktor'])) {
+    header("Location: ../../index.php");
+}
+$aktorr = $_SESSION['id_aktor'];
+$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+$sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
+$hasill = mysqli_query($koneksi, $sql);
+$bariss = mysqli_fetch_assoc($hasill);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -32,19 +43,16 @@ if (isset($_SESSION['pesantambah'])) { ?>
     <link rel="icon" type="image/png" href="../../dist/img/Jokotole.png" />
     <style>
         table {
-        border-collapse: collapse;
-        width: 100%;
-    }
+            border-collapse: collapse;
+            width: 100%;
+        }
 
-    th, td {
-        border: 1px solid black;
-        padding: 8px;
-        text-align: left;
-    }
-
-    th {
-        background-color: #f2f2f2;
-    }
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
     </style>
 </head>
 
@@ -64,121 +72,27 @@ if (isset($_SESSION['pesantambah'])) { ?>
         <!-- /.navbar -->
 
         <!-- Main Sidebar Container -->
-        <aside class="main-sidebar sidebar-light-primary elevation-4" style="background-color: #fff;color:white;">
+        <?php
+        session_start();
+        if (!isset($_SESSION['nama']) && !isset($_SESSION['id_aktor'])) {
+            header("Location: ../../index.php");
+        }
+        $aktorr = $_SESSION['id_aktor'];
+        $conn = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+        $sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
+        $hasill = mysqli_query($conn, $sql);
+        $bariss = mysqli_fetch_assoc($hasill);
+        ?>
 
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <!-- Sidebar user (optional) -->
-                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-                    <div class="image">
-                        <img src="../../dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
-                    </div>
-                    <div class="info">
-                        <a href="#" class="d-block">Alif Daifullah</a>
-                        <a href="#" style="font-size: 12px;"><i class="fa fa-circle text-success"></i> Admin</a>
-                    </div>
-                </div>
-
-                <!-- Sidebar Menu -->
-                <nav class="mt-2">
-                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                        <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon fas fa-tachometer-alt"></i>
-                                <p>
-                                    Dashboard
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Profil_Perguruan.php" class="nav-link">
-                                <i class="nav-icon fas fa-book"></i>
-                                <p>
-                                    Profil Perguruan
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Merchandise.php" class="nav-link">
-                                <i class="nav-icon fas fa-shopping-cart "></i>
-                                <p>
-                                    Merchandise
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Penjurusan_Prestasi.php" class="nav-link">
-                                <i class="nav-icon fas fa-road"></i>
-                                <p>
-                                    Penjurusan Prestasi
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Kelayakan.php" class="nav-link">
-                                <i class="nav-icon fas fa-percent"></i>
-                                <p>
-                                    Kelayakan
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Inventaris.php" class="nav-link">
-                                <i class="nav-icon fas fa-database"></i>
-                                <p>
-                                    Inventaris
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="beritaagenda_Admin.php" class="nav-link">
-                                <i class=" nav-icon fa fa-newspaper-o"></i>
-                                <p>
-                                    Berita dan Agenda
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="rekomendasilomba_Admin.php" class="nav-link">
-                                <i>
-                                    <i class="nav-icon fa fa-handshake-o"></i>
-                                </i>
-                                <p>
-                                    Rekomendasi Lomba
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Inventaris.php"  class="nav-link active" style="background-color: #818992;">
-                                <i>
-                                    <i class="nav-icon fa fa-trophy"></i>
-                                </i>
-                                <p>
-                                    Pengajuan Lomba
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../../logout.php" class="nav-link">
-                                <i class="nav-icon fas fa fa-sign-out"></i>
-                                <p>
-                                    Logout
-                                </p>
-                            </a>
-                        </li>
-                </nav>
-                <!-- /.sidebar-menu -->
-            </div>
-            <!-- /.sidebar -->
-        </aside>
+        <?php
+        include 'siderbar/sidebar.php';
+        ?>
 
         <!-- Content Wrapper. Contains page content -->
         <div class="content-wrapper" style="background-color: #BED2BE;">
             <!-- Content Header (Page header) -->
             <section class="content-header">
-                <h1 style="color: #000;margin-top:70px; text-align:center"><b>Daftar Pengajuan Lomba</b></h1>
+                <h1 style="color: #000;margin-top:70px"><b>Daftar Pengajuan Lomba</b></h1>
             </section>
             <!-- Main content -->
             <section class="content">
@@ -188,57 +102,54 @@ if (isset($_SESSION['pesantambah'])) { ?>
                             <!-- Default box -->
                             <div class="card">
                                 <div class="card-body">
+                                    <table class="table">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Nama Murid</th>
+                                                    <th>Nama Lomba</th>
+                                                    <th>Status</th>
+                                                    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                // include '../config.php';
+                                                $query = mysqli_query($koneksi, "SELECT * FROM pengajuan_lomba ");
+                                                while ($row = mysqli_fetch_assoc($query)) {
+                                                    // Ambil informasi lomba berdasarkan id lomba
+                                                    $id_murid = $row['murid_id'];
+                                                    $id_lomba = $row['rekomendasi_id'];
+                                                    $query_murid = mysqli_query($koneksi, "SELECT * FROM aktor WHERE id_aktor='$id_murid'");
+                                                    $query_lomba = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE id_rekomendasi='$id_lomba'");
+                                                    $data_murid = mysqli_fetch_assoc($query_murid);
+                                                    $data_lomba = mysqli_fetch_assoc($query_lomba);
 
-                                    <div class="container">
-                                        <div class="row">
-                                        <table border="1">
-                                            <tr>
-                                                <th>Nama Murid</th>
-                                                <th>Nama Lomba</th>
-                                                <th>Status</th>
-                                                
-                                            </tr>
-                                            <?php
-                                            include '../config.php';
-                                            $query = mysqli_query($koneksi, "SELECT * FROM pengajuan_lomba ");
-                                            while ($row = mysqli_fetch_assoc($query)) {
-                                                // Ambil informasi lomba berdasarkan id lomba
-                                                $id_murid = $row['murid_id'];
-                                                $id_lomba = $row['rekomendasi_id'];
-                                                $query_murid = mysqli_query($koneksi, "SELECT * FROM aktor WHERE id_aktor='$id_murid'");
-                                                $query_lomba = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE id_rekomendasi='$id_lomba'");
-                                                $data_murid = mysqli_fetch_assoc($query_murid);
-                                                $data_lomba = mysqli_fetch_assoc($query_lomba);
-
-                                                echo "<tr>";
-                                                echo "<td>" . $data_murid['nama'] . "</td>";
-                                                echo "<td>" . $data_lomba['nama_perlombaan'] . "</td>"; // Tampilkan nama lomba
-                                                echo "<td>";
-                                                // Buat formulir untuk memilih status
-                                                echo "<form action='proses_ubah_status.php' method='post'>";
-                                                echo "<input type='hidden' name='id_pengajuan' value='" . $row['id_pengajuan'] . "'>"; // Sertakan id_pengajuan untuk identifikasi entri yang akan diubah
-                                                echo "<select name='status' onchange='this.form.submit()'>";
-                                                echo "<option value='diproses' " . ($row['status_pengajuan'] == 'diproses' ? 'selected' : '') . ">Diproses</option>";
-                                                echo "<option value='diterima' " . ($row['status_pengajuan'] == 'diterima' ? 'selected' : '') . ">Diterima</option>";
-                                                echo "<option value='ditolak' " . ($row['status_pengajuan'] == 'ditolak' ? 'selected' : '') . ">Ditolak</option>";
-                                                echo "</select>";
-                                                echo "</form>";
-                                                echo "</td>";
-                                                //echo "<td><a href='hapus_pengajuan.php?id_pengajuan=" . $row['id_pengajuan'] . "'>Hapus</a></td>"; // Tambahkan link untuk menghapus pengajuan
-                                                echo "</tr>";
-                                            }
-                                            ?>
+                                                    echo "<tr>";
+                                                    echo "<td>" . $data_murid['nama'] . "</td>";
+                                                    echo "<td>" . $data_lomba['nama_perlombaan'] . "</td>"; // Tampilkan nama lomba
+                                                    echo "<td>";
+                                                    // Buat formulir untuk memilih status
+                                                    echo "<form action='proses_ubah_status.php' method='post'>";
+                                                    echo "<input type='hidden' name='id_pengajuan' value='" . $row['id_pengajuan'] . "'>"; // Sertakan id_pengajuan untuk identifikasi entri yang akan diubah
+                                                    echo "<select name='status' onchange='this.form.submit()'>";
+                                                    echo "<option value='diproses' " . ($row['status_pengajuan'] == 'diproses' ? 'selected' : '') . ">Diproses</option>";
+                                                    echo "<option value='diterima' " . ($row['status_pengajuan'] == 'diterima' ? 'selected' : '') . ">Diterima</option>";
+                                                    echo "<option value='ditolak' " . ($row['status_pengajuan'] == 'ditolak' ? 'selected' : '') . ">Ditolak</option>";
+                                                    echo "</select>";
+                                                    echo "</form>";
+                                                    echo "</td>";
+                                                    //echo "<td><a href='hapus_pengajuan.php?id_pengajuan=" . $row['id_pengajuan'] . "'>Hapus</a></td>"; // Tambahkan link untuk menghapus pengajuan
+                                                    echo "</tr>";
+                                                }
+                                                ?>
+                                            </tbody>
                                         </table>
-
-                                    </div>
-                                    
                                 </div>
-                            </div>
 
-                            <!-- /.card -->
+                                <!-- /.card -->
+                            </div>
                         </div>
                     </div>
-                </div>
             </section>
             <!-- /.content -->
         </div>
@@ -264,8 +175,6 @@ if (isset($_SESSION['pesantambah'])) { ?>
     <script src="../../plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
     <!-- AdminLTE App -->
     <script src="../../dist/js/adminlte.min.js"></script>
-    <!-- AdminLTE for demo purposes -->
-    <script src="../../dist/js/demo.js"></script>
 </body>
 
 </html>

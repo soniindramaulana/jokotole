@@ -1,16 +1,33 @@
+
+
 <?php
-    //menghubungkan dengan database
-    include "../config.php";
+session_start();
+if (!isset($_SESSION['nama']) && !isset($_SESSION['id_aktor'])) {
+    header("Location: index.php");
+    exit();
+}
+$aktorr = $_SESSION['id_aktor'];
+$conn = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+$sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
+$hasill = mysqli_query($conn, $sql);
+$bariss = mysqli_fetch_assoc($hasill);
 
-    //melakukan query menampilkan data
-    $data_semua_murid = "SELECT nama, gender, nama_jurusan, tingkatan, telepon, telepon_wali FROM aktor inner join jurusan on aktor.jurusan_id = jurusan.id_jurusan where role = 'murid' and status = 'tetap'";
-    $hasil_1 = mysqli_query($koneksi, $data_semua_murid);
+// Query untuk mengambil bulan-bulan unik dari tabel pembayaran_spp
+$sql_bulan = "SELECT DISTINCT bulan FROM pembayaran_spp ORDER BY bulan ASC";
+$tampil_bulan = mysqli_query($conn, $sql_bulan);
 
-    $data_murid_baru = "SELECT * FROM aktor where role = 'murid' and status = 'calon'";
-    $hasil_2 = mysqli_query($koneksi, $data_murid_baru);
+// Logika untuk filter berdasarkan bulan
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['bulan']) && !empty($_POST['bulan'])) {
+    $selectedBulan = $_POST["bulan"];
+    // Query dengan JOIN untuk menampilkan nama murid
+    $sql_tampil = "SELECT ps.*, a.nama AS nama_murid FROM pembayaran_spp ps JOIN aktor a ON ps.murid_id = a.id_aktor WHERE ps.bulan = '$selectedBulan' ORDER BY ps.status_bayar ASC";
+} else {
+    // Query default tanpa filter, dengan JOIN untuk menampilkan nama murid
+    $sql_tampil = "SELECT ps.*, a.nama AS nama_murid FROM pembayaran_spp ps JOIN aktor a ON ps.murid_id = a.id_aktor ORDER BY ps.status_bayar ASC";
+}
+$tampil = mysqli_query($conn, $sql_tampil);
 
-    $no_semua = 1;
-    $no_baru = 1;
+// Menghilangkan duplikasi session start
 ?>
 
 <!DOCTYPE html>
@@ -19,9 +36,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Super Admin | Verify Student</title>
+    <title>Super Admin | Verifikasi Pembayaran</title>
 
     <!-- Google Font: Source Sans Pro -->
+    <!-- <link rel="stylesheet" href="../../dist/css/kel1-3.css"> -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="../../plugins/fontawesome-free/css/all.min.css">
@@ -32,10 +50,66 @@
     <!-- Theme style -->
     <link rel="stylesheet" href="../../dist/css/adminlte.min.css">
     <link rel="icon" type="image/png" href="../../dist/img/Jokotole.png" />
-    <!-- Icon -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
+<style>
+    /* -------------- CSS Punya Main content ------------------ */
+
+        .komp-filter {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .komp-filter form {
+        display: flex;
+        gap: 10px;
+    }
+    .komp-filter .form-select {
+        min-width: 200px;
+    }
+    .table thead th {
+        text-align: center;
+    }
+
+    .komp {
+        display: grid;
+        background-color: #ffffff;
+        width: auto;
+        height: 100px;
+        color: #1f261f;
+        grid-template-columns: 2fr 2fr;
+        border-radius: 20px;
+    }
+
+    .komp .isi-komponen1 {
+        display: flex;
+        /* padding: 25px 30px; */
+        /* text-align: center; */
+        justify-content: center;
+        align-items: center;
+    }
+
+    .komp .isi-komponen2 {
+        display: grid;
+        /* padding: 25px 30px; */
+        /* text-align: center; */
+        justify-content: center;
+        align-items: center;
+        justify-items: center;
+    }
+
+    .komp_table {
+        /* width: auto auto; */
+        margin-top: 30px;
+        background-color: #ffffff;
+        box-sizing: border-box;
+    }
+</style>
 
 <body class="hold-transition sidebar-mini layout-fixed">
     <!-- Site wrapper -->
@@ -53,88 +127,10 @@
         <!-- /.navbar -->
 
         <!-- Main Sidebar Container -->
-        <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background-color: #3B4045">
-
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <!-- Sidebar user (optional) -->
-                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-                    <div class="image">
-                        <img src="../../dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
-                    </div>
-                    <div class="info">
-                        <a href="#" class="d-block">Alif Daifullah</a>
-                        <a href="#" style="font-size: 12px;"><i class="fa fa-circle text-success"></i> Super Admin</a>
-                    </div>
-                </div>
-
-                <!-- Sidebar Menu -->
-                <nav class="mt-2">
-                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                        <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
-                        <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="nav-icon fas fa-tachometer-alt"></i>
-                                <p>
-                                    Dashboard
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Profil_Perguruan.php" class="nav-link">
-                                <i class="nav-icon fas fa-book"></i>
-                                <p>
-                                    Profil Perguruan
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Merchandise.php" class="nav-link">
-                                <i class="nav-icon fas fa-shopping-cart "></i>
-                                <p>
-                                    Merchandise
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Penjurusan_Prestasi.php" class="nav-link">
-                                <i class="nav-icon fas fa-road"></i>
-                                <p>
-                                    Penjurusan Prestasi
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Kelayakan.php" class="nav-link">
-                                <i class="nav-icon fas fa-percent"></i>
-                                <p>
-                                    Kelayakan
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Inventaris.php" class="nav-link">
-                                <i class="nav-icon fas fa-database"></i>
-                                <p>
-                                    Inventaris
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="Inventaris.php" class="nav-link">
-                                <i class="nav-icon fas fa fa-sign-out"></i>
-                                <p>
-                                    Logout
-                                </p>
-                            </a>
-                        </li>
-                </nav>
-                <!-- /.sidebar-menu -->
-            </div>
-            <!-- /.sidebar -->
-        </aside>
-
+        <?php
+            include 'sidebar/sidebar.php';
+        ?>
+        
         <!-- Content Wrapper. Contains page content -->
         <div class="content-wrapper" style="background-color: #18191A;">
             <!-- Content Header (Page header) -->
@@ -142,7 +138,7 @@
                 <div class="container-fluid">
                     <div class="row mb-2">
                         <div class="col-sm-6">
-                            <h1 style="color: #fff;margin-top:70px;"><b>verifikasi Murid</b></h1>
+                            <h1 style="color: #fff;margin-top:70px;"><b>Verifikasi Pembayaran</b></h1>
                         </div>
                     </div>
                 </div><!-- /.container-fluid -->
@@ -150,129 +146,79 @@
 
             <!-- Main content -->
             <section class="content">
-
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-12">
-                            <!-- Default box -->
                             <div class="card">
-
                                 <div class="card-body">
-
-                                    <p>
-                                        <a class="btn btn-primary" data-bs-toggle="collapse" href="#murid_baru" role="button" aria-expanded="false" aria-controls="murid_baru"> Murid Baru ( <?php echo mysqli_num_rows($hasil_2) ?> )</a>
-                                    </p>
-
-                                    <div class="collapse" id="murid_baru">
-                                        <div class="card card-body">
-                                            <?php if(mysqli_num_rows($hasil_2)!=0){?>
-                                                <table>
-                                                    <thead class="table-dark">
-                                                        <tr>
-                                                            <th>No.</th>
-                                                            <th>Nama</th>
-                                                            <th>Jenis Kelamin</th>
-                                                            <th>Alamat</th>
-                                                            <th>Telp. Siswa</th>
-                                                            <th>Telp. Wali</th>
-                                                            <th>Operasi</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <?php while($data_baru = mysqli_fetch_assoc($hasil_2)){?>
-                                                        <tr class="kolom">
-                                                            <td><?php echo $no_baru++ ?></td>
-                                                            <td><?php echo $data_baru["nama"]; ?></td>
-                                                            <td><?php echo $data_baru["gender"]; ?></td>
-                                                            <td><?php echo $data_baru["alamat"]; ?></td>
-                                                            <td><?php echo $data_baru["telepon"]; ?></td>
-                                                            <td><?php echo $data_baru["telepon_wali"]; ?></td>
-                                                            <td class="aksi">
-                                                                <!-- Tombol Edit Data Mahasiswa -->
-                                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#edit<?php echo $data_baru['id_aktor']?>">confirm</button>
-                                                                <div class="modal fade" id="edit<?php echo $data_baru['id_aktor']?>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                                                    <div class="modal-dialog">
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-header">
-                                                                                <h5 class="modal-title" id="exampleModalLabel">Hapus Data Mahasiswa</h5>
-                                                                                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
-                                                                            </div>
-                                                                            <div class="modal-body">
-                                                                                Apakah anda yakin untuk mengonfirmasi <b><?php echo $data_baru['nama'];?></b> sebagai murid ?
-                                                                            </div>
-                                                                            <div class="modal-footer">
-                                                                                <a href="action_verifikasi.php?id_edit=<?php echo $data_baru['id_aktor'];?>" class="btn btn-success">Iya</a>
-                                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Tidak</button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                <!-- Tombol Hapus Data Mahasiswa -->
-                                                                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#hapus<?php echo $data_baru['id_aktor']?>">delete</button>
-                                                                <div class="modal fade" id="hapus<?php echo $data_baru['id_aktor']?>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                                                    <div class="modal-dialog">
-                                                                        <div class="modal-content">
-                                                                            <div class="modal-header">
-                                                                                <h5 class="modal-title" id="exampleModalLabel">Hapus Data Mahasiswa</h5>
-                                                                                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
-                                                                            </div>
-                                                                            <div class="modal-body">
-                                                                                Apakah anda yakin untuk menghapus data dari <b><?php echo $data_baru['nama'];?></b> ?
-                                                                            </div>
-                                                                            <div class="modal-footer">
-                                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Tidak</button>
-                                                                                <a href="action_verifikasi.php?id_hapus=<?php echo $data_baru['id_aktor'];?>" class="btn btn-danger">Iya</a>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                            </td>
-                                                        </tr>
-                                                        <?php }?>
-                                                    </tbody>
-                                                </table>
-                                                
-                                            <?php } else { ?>
-                                                
-                                                <p style="color: red; margin: 0px; padding: 0px">Tidak ada data murid baru</p>
-                                                
-                                            <?php } ?>
+                                    <div class="komp-filter">
+                                        <form action="" method="post" id="filterForm">
+                                            <select class="form-select" aria-label="Default select example" id="bulan" name="bulan">
+                                                <option value="">Pilih Bulan</option>
+                                                <?php
+                                                while ($baris_bulan = mysqli_fetch_assoc($tampil_bulan)) {
+                                                ?>
+                                                    <option value="<?php echo $baris_bulan["bulan"]; ?>" <?php echo (isset($selectedBulan) && $selectedBulan == $baris_bulan["bulan"]) ? 'selected' : ''; ?>>
+                                                        <?php echo ucwords(str_replace('_', ' ', strtolower($baris_bulan["bulan"]))); ?>
+                                                    </option>
+                                                <?php } ?>
+                                            </select>
+                                            <button type="submit" class="btn btn-success">Cari</button>
+                                            <a href="Verifikasi.php" class="btn btn-danger" id="resetFilter">Reset</a>
+                                        </form>
+                                    </div>
+                                    <div class="komp_table">
+                                        <table class="table table-striped table-bordered" style="text-align: center;">
+                                            <thead class="fw-bold">
+                                                <tr>
+                                                    <th>Nama</th>
+                                                    <th>Bulan</th>
+                                                    <th>Tanggal Bayar</th>
+                                                    <th>Nominal Bayar</th>
+                                                    <th>Deadline</th>
+                                                    <th>Status</th>
+                                                    <th>Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                while ($baris = mysqli_fetch_assoc($tampil)) {
+                                                ?>
+                                                    <tr>
+                                                        <td><?php echo ucwords($baris['nama_murid']); ?></td>
+                                                        <td><?php echo ucwords(str_replace('_', ' ', strtolower($baris["bulan"]))); ?></td>
+                                                        <td><?php echo $baris["tanggal_bayar"]; ?></td>
+                                                        <td><?php echo $baris["nominal_bayar"]; ?></td>
+                                                        <td><?php echo $baris["deadline_pembayaran"]; ?></td>
+                                                        <td><?php echo ucwords(strtolower($baris["status_bayar"])); ?></td>
+                                                        <td>
+                                                            <a href="../verifikasi_pembayaran.php?id=<?php echo $baris['id_pembayaran']; ?>" class="btn btn-primary">Verifikasi</a>
+                                                            <a href="#" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteConfirmationModal" onclick="setDeleteURL(<?php echo $baris['id_pembayaran']; ?>)">Hapus</a>
+                                                        </td>
+                                                    </tr>
+                                                <?php } ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="deleteConfirmationModalLabel">Konfirmasi Penghapusan</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Apakah Anda yakin ingin menghapus data ini?
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                                    <a id="confirmDelete" href="#" class="btn btn-danger">Hapus</a>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-
-                                    <table class="table">
-                                        <thead class="table-dark">
-                                            <tr>
-                                                <th>No.</th>
-                                                <th>Nama</th>
-                                                <th>Jenis Kelamin</th>
-                                                <th>Jurusan</th>
-                                                <th>Tingkatan</th>
-                                                <th>Telepon</th>
-                                                <th>Telepon Wali</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <!-- Menampilkan data yang ada di database -->
-                                            <?php while($murid_tetap = mysqli_fetch_assoc($hasil_1)) { ?>
-                                            <tr class="kolom">
-                                                <td><?php echo $no_semua++ ?></td>
-                                                <td><?php echo $murid_tetap["nama"]; ?></td>
-                                                <td><?php echo $murid_tetap["gender"]; ?></td>
-                                                <td><?php echo $murid_tetap["nama_jurusan"]; ?></td>
-                                                <td><?php echo $murid_tetap["tingkatan"]; ?></td>
-                                                <td><?php echo $murid_tetap["telepon"]; ?></td>
-                                                <td><?php echo $murid_tetap["telepon_wali"]; ?></td>
-                                            </tr>
-                                            <?php }?>
-                                        </tbody>
-                                    </table>
-
                                 </div>
                             </div>
-                            <!-- /.card -->
                         </div>
                     </div>
                 </div>
@@ -303,11 +249,27 @@
     <script src="../../dist/js/adminlte.min.js"></script>
     <!-- AdminLTE for demo purposes -->
     <script src="../../dist/js/demo.js"></script>
-
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script>
+    // Tangani perubahan nilai pada elemen <select>
+    document.getElementById("id_jadwal").addEventListener("change", function() {
+        // Dapatkan nilai yang dipilih
+        var selectedValue = this.value;
+
+        // Masukkan nilai ke dalam modal
+        document.getElementById("selectedValue").textContent = selectedValue;
+    });
+    document.getElementById("resetFilter").addEventListener("click", function() {
+        document.getElementById("id_jadwal").selectedIndex = 0; // Setel kembali ke opsi default
+        document.querySelector("form").submit(); // Submit form untuk menghapus filter
+    });
+
+    function setDeleteURL(id) {
+        document.getElementById('confirmDelete').href = '../hapus_pembayaran.php?id=' + id;
+    }
+</script>
+</script>
