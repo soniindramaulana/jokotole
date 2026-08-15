@@ -1,6 +1,6 @@
 <?php
 
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 session_start();
 
 $id_murid = $_SESSION['id_aktor'];
@@ -17,10 +17,10 @@ if (isset($_POST['submit_absensi'])) {
     $sql_insert = "INSERT INTO absensi(murid_id, jadwal_latihan_id, tanggal_absensi, resume_materi, status_absensi) 
                    VALUES('$id_murid', '$id_jadwal', '$tanggal_absensi', '$resume_materi', 'Belum ACC')";
     
-    if (mysqli_query($koneksi, $sql_insert)) {
+    if (mysqli_query($conn, $sql_insert)) {
         header('location: Absen.php');
     } else {
-        echo "Error: " . mysqli_error($koneksi);
+        echo "Error: " . mysqli_error($conn);
     }
 }
 
@@ -29,19 +29,19 @@ $sql_jadwal_belum_absen = "SELECT j.id_jadwal, j.nama_latihan, j.jadwal_latihan
                            FROM jadwal_latihan j 
                            LEFT JOIN absensi a ON j.id_jadwal = a.jadwal_latihan_id AND a.murid_id = '$id_murid' 
                            WHERE a.murid_id IS NULL";
-$tampil_jadwal = mysqli_query($koneksi, $sql_jadwal_belum_absen);
+$tampil_jadwal = mysqli_query($conn, $sql_jadwal_belum_absen);
 
 // 4. Ambil data absensi murid yang sedang login untuk ditampilkan di tabel
 $sql_riwayat_absensi = "SELECT j.nama_latihan, a.* FROM absensi a 
                         INNER JOIN jadwal_latihan j ON a.jadwal_latihan_id = j.id_jadwal
                         WHERE a.murid_id = '$id_murid'
                         ORDER BY a.tanggal_absensi DESC";
-$tampil_riwayat = mysqli_query($koneksi, $sql_riwayat_absensi);
+$tampil_riwayat = mysqli_query($conn, $sql_riwayat_absensi);
 
 // Ambil data aktor untuk sidebar
 $aktorr = $_SESSION['id_aktor'];
 $sqlAktor = "SELECT * FROM aktor WHERE id_aktor = '$aktorr'";
-$hasilAktor = mysqli_query($koneksi, $sqlAktor);
+$hasilAktor = mysqli_query($conn, $sqlAktor);
 $bariss = mysqli_fetch_assoc($hasilAktor);
 
 $warna = $bariss['jurusan_id'];

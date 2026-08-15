@@ -1,5 +1,5 @@
 <?php
-$koneksi= mysqli_connect("localhost","root","","jokotole");
+include_once '../Koneksi.php';
 
 $id_aktor = $_POST['id_aktor'];
 $nama = $_POST['nama'];
@@ -22,12 +22,12 @@ if($foto != ""){
         move_uploaded_file($file_tmp, '../../dist/img/'.$foto_baru);
 
         $sql="UPDATE aktor SET nama='$nama', tanggal_lahir='$tanggal_lahir', telepon='$telepon', gender='$gender', alamat='$alamat', status='$status', foto='$foto' WHERE id_aktor=$id_aktor";
-        $hasil=mysqli_query($koneksi,$sql);
+        $hasil=mysqli_query($conn,$sql);
     }
 }else {
     // Jika tidak ada foto yang diunggah, update tanpa menyertakan kolom foto
     $sql = "UPDATE aktor SET nama='$nama', tanggal_lahir='$tanggal_lahir', telepon='$telepon', gender='$gender', alamat='$alamat', status='$status' WHERE id_aktor=$id_aktor";
-    $hasil = mysqli_query($koneksi, $sql);
+    $hasil = mysqli_query($conn, $sql);
 }
 
 if ($hasil){

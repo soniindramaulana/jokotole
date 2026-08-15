@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 if (isset($_POST['filter_tgl'])) {
     $mulai = $_POST['tgl_mulai'];
     $selesai = $_POST['tgl_selesai'];
@@ -29,7 +29,7 @@ if (isset($_POST['filter_tgl'])) {
       FROM pembayaran_spp m, aktor p where m.murid_id=p.id_aktor order by deadline_pembayaran, nama";
 }
 
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 
 ?>
 

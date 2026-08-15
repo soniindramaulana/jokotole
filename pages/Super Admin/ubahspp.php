@@ -1,7 +1,7 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $id = $_GET['id'];
-$hasil = mysqli_query($koneksi, "SELECT * FROM pembayaran_spp WHERE id_pembayaran=$id");
+$hasil = mysqli_query($conn, "SELECT * FROM pembayaran_spp WHERE id_pembayaran=$id");
 $data = mysqli_fetch_assoc($hasil);
 ?>
 

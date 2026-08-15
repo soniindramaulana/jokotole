@@ -1,21 +1,21 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 session_start();
 $id_admin = $_SESSION['id_aktor'];
 
 // query menampilkan aktor
 $data_query = "SELECT * from aktor where id_aktor = $id_admin";
-$hasil = mysqli_query($koneksi, $data_query);
+$hasil = mysqli_query($conn, $data_query);
 $tampil_profil = mysqli_fetch_assoc($hasil);
 
 //melakukan query menampilkan data
 $data_materi = "SELECT * FROM materi";
-$hasil = mysqli_query($koneksi, $data_materi);
+$hasil = mysqli_query($conn, $data_materi);
 
 // query hitung materi
 $cek_jumlah_materi = "SELECT COUNT(id_materi) as jumlah_materi FROM materi";
-$result = $koneksi->query($cek_jumlah_materi);
+$result = $conn->query($cek_jumlah_materi);
 $row = $result->fetch_assoc();
 $jumlah_materi = $row['jumlah_materi'];
 
@@ -43,7 +43,7 @@ if (isset($_POST['tambah_materi'])) {
 
             // Simpan data ke database
             $insert_query = "INSERT INTO materi (nama_materi, deskripsi_materi, foto_materi) VALUES ('$nama_materi', '$deskripsi_materi', '$file_name')";
-            $result = mysqli_query($koneksi, $insert_query);
+            $result = mysqli_query($conn, $insert_query);
 
             if ($result) {
                 $_SESSION['success'] = "Materi Baru Berhasil Ditambah !";
@@ -102,7 +102,7 @@ if (isset($_POST['edit_materi'])) {
         $update_query .= ", foto_materi = '$nama_gambar'";
     }
     $update_query .= " WHERE id_materi = $id_materi";
-    $result = mysqli_query($koneksi, $update_query);
+    $result = mysqli_query($conn, $update_query);
 
     if ($result) {
         $_SESSION['success'] = "Materi berhasil diupdate!";
@@ -122,7 +122,7 @@ if (isset($_GET['id_materi'])) {
 
     // Ambil informasi file foto materi yang akan dihapus
     $select_query = "SELECT foto_materi FROM materi WHERE id_materi = $id_materi";
-    $result = mysqli_query($koneksi, $select_query);
+    $result = mysqli_query($conn, $select_query);
     if ($row = mysqli_fetch_assoc($result)) {
         $file_to_delete = $row['foto_materi'];
         $file_path = "../../dist/assets/img/materi/" . $file_to_delete; // Ganti dengan path direktori upload yang sesuai
@@ -134,7 +134,7 @@ if (isset($_GET['id_materi'])) {
 
         // Hapus data dari database
         $delete_query = "DELETE FROM materi WHERE id_materi = $id_materi";
-        $result = mysqli_query($koneksi, $delete_query);
+        $result = mysqli_query($conn, $delete_query);
 
         if ($result) {
             $_SESSION['success'] = "Materi berhasil dihapus !";

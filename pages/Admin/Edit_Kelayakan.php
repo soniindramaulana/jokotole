@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 ?>
 
 <?php
@@ -65,13 +65,13 @@ if (isset($_POST['update_kelayakan'])) {
                            pertemuan_latihan_fisik = '$pertemuan_latihan_fisik' 
                        WHERE id_kelayakan = '$id_kelayakan'";
 
-    $result = mysqli_query($koneksi, $update_query);
+    $result = mysqli_query($conn, $update_query);
 
     if ($result) {
         echo "Data berhasil diperbarui.";
         header("Location: Kelayakan.php"); // Redirect kembali ke halaman Materi Pembelajaran
     } else {
-        echo "Error: " . mysqli_error($koneksi);
+        echo "Error: " . mysqli_error($conn);
     }
 }
 

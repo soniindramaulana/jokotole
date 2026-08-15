@@ -1,5 +1,5 @@
 <?php
-include "../config.php";
+include_once '../Koneksi.php';
 
 if (isset($_POST['tambah_materi'])) {
     // Proses tambah materi
@@ -22,7 +22,7 @@ if (isset($_POST['tambah_materi'])) {
 
             // Simpan data ke database
             $insert_query = "INSERT INTO materi (nama_materi, deskripsi_materi, foto_materi) VALUES ('$nama_materi', '$deskripsi_materi', '$file_name')";
-            $result = mysqli_query($koneksi, $insert_query);
+            $result = mysqli_query($conn, $insert_query);
 
             if ($result) {
                 echo "data berhasil ditambah";
@@ -31,7 +31,7 @@ if (isset($_POST['tambah_materi'])) {
                 header("Location: materi_pelatih.php"); // Redirect kembali ke halaman Materi Pembelajaran
             } else {
                 // Data gagal ditambahkan, tambahkan notifikasi error
-                echo "Error: " . mysqli_error($koneksi);
+                echo "Error: " . mysqli_error($conn);
             }
         } else {
             // Tipe file tidak diizinkan, tambahkan notifikasi error
@@ -72,13 +72,13 @@ if (isset($_POST['edit_materi'])) {
         $update_query .= ", foto_materi = '$nama_gambar'";
     }
     $update_query .= " WHERE id_materi = $id_materi";
-    $result = mysqli_query($koneksi, $update_query);
+    $result = mysqli_query($conn, $update_query);
 
     if ($result) {
         echo "Data berhasil diperbarui.";
         header("Location: materi_pelatih.php"); // Redirect kembali ke halaman Materi Pembelajaran
     } else {
-        echo "Error: " . mysqli_error($koneksi);
+        echo "Error: " . mysqli_error($conn);
     }
 }
 
@@ -88,7 +88,7 @@ if (isset($_POST['hapus_materi'])) {
 
     // Ambil informasi file foto materi yang akan dihapus
     $select_query = "SELECT foto_materi FROM materi_pembelajaran WHERE id_materi = $id_materi";
-    $result = mysqli_query($koneksi, $select_query);
+    $result = mysqli_query($conn, $select_query);
     if ($row = mysqli_fetch_assoc($result)) {
         $file_to_delete = $row['foto_materi'];
         $file_path = "path/to/upload/directory/" . $file_to_delete; // Ganti dengan path direktori upload yang sesuai
@@ -100,14 +100,14 @@ if (isset($_POST['hapus_materi'])) {
 
         // Hapus data dari database
         $delete_query = "DELETE FROM materi_pembelajaran WHERE id_materi = $id_materi";
-        $result = mysqli_query($koneksi, $delete_query);
+        $result = mysqli_query($conn, $delete_query);
 
         if ($result) {
             // Redirect kembali ke halaman Materi Pembelajaran
             header("Location: index.php");
         } else {
             // Tampilkan pesan error jika ada kesalahan
-            echo "Error: " . mysqli_error($koneksi);
+            echo "Error: " . mysqli_error($conn);
         }
     }
 }

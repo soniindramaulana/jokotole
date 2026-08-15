@@ -66,23 +66,21 @@ if (isset($_POST['submit'])) {
 }
 ?>
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
-
 // Mengambil nomor telepon penjual
 $sql_penjual = "SELECT no_hp FROM penjual WHERE id_penjual = 0";
-$hasil_penjual = mysqli_query($koneksi, $sql_penjual);
+$hasil_penjual = mysqli_query($conn, $sql_penjual);
 $penjual = mysqli_fetch_assoc($hasil_penjual);
 $nomor_penjual = $penjual ? $penjual['no_hp'] : 'Nomor tidak ditemukan';
 
 $sql = "SELECT * FROM aktor a";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 
 $sql_profile = "SELECT * FROM profile_perguruan pm";
-$hasil_profile = mysqli_query($koneksi, $sql_profile);
+$hasil_profile = mysqli_query($conn, $sql_profile);
 $baris = mysqli_fetch_assoc($hasil_profile);
 
 $galeri = "SELECT galeri_prestasi.*, aktor.nama FROM galeri_prestasi JOIN aktor ON galeri_prestasi.murid_id = aktor.id_aktor";
-$hasil_galeri = mysqli_query($koneksi, $galeri);
+$hasil_galeri = mysqli_query($conn, $galeri);
 ?>
 
 <!DOCTYPE html>
@@ -720,20 +718,20 @@ $hasil_galeri = mysqli_query($koneksi, $galeri);
         $cek_nama = "SELECT * FROM aktor WHERE nama = '$nama'";
         $cek_email = "SELECT * FROM aktor WHERE email = '$email'";
 
-        if (mysqli_num_rows(mysqli_query($koneksi, $cek_nama)) > 0) {
+        if (mysqli_num_rows(mysqli_query($conn, $cek_nama)) > 0) {
           $message_danger = "Nama Tersedia, Gagal Menambahkan Data!";
           echo "showDanger('$message_danger')";
-        } elseif (mysqli_num_rows(mysqli_query($koneksi, $cek_nama)) > 0) {
+        } elseif (mysqli_num_rows(mysqli_query($conn, $cek_nama)) > 0) {
           $message_danger = "Email Tersedia, Gagal Menambahkan Data!";
           echo "showDanger('$message_danger')";
-        } elseif (mysqli_num_rows(mysqli_query($koneksi, $cek_username)) > 0) {
+        } elseif (mysqli_num_rows(mysqli_query($conn, $cek_username)) > 0) {
           $message_danger = "Username Tersedia, Gagal Menambahkan Data!";
           echo "showDanger('$message_danger')";
         } else {
           if (move_uploaded_file($temp_file, $target_file)) {
 
             $query_max_id = "SELECT MAX(id_aktor) as max_id FROM aktor";
-            $result_max_id = mysqli_query($koneksi, $query_max_id);
+            $result_max_id = mysqli_query($conn, $query_max_id);
             $row_max_id = mysqli_fetch_assoc($result_max_id);
             $max_id = $row_max_id['max_id'];
 
@@ -742,7 +740,7 @@ $hasil_galeri = mysqli_query($koneksi, $galeri);
             } else {
               $max_id++;
               $tambah_data = "INSERT INTO aktor (id_aktor, jurusan_id, nama, tanggal_lahir, email, telepon, gender, alamat, foto, telepon_wali, tingkatan, username, password, role, status) VALUES ($max_id, 1, '$nama', '$tanggal_lahir', '$email', '$telepon', '$jenis_kelamin', '$alamat', '$db_foto', '$telepon_wali', 'putih', '$username', '$password', 'Siswa', 'calon')";
-              $hasil = mysqli_query($koneksi, $tambah_data);
+              $hasil = mysqli_query($conn, $tambah_data);
             }
 
             if ($hasil) {

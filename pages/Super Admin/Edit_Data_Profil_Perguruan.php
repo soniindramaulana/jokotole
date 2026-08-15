@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 if (isset($_POST['simpan'])) {
     $sejarah = $_POST['sejarah'];
@@ -8,7 +8,7 @@ if (isset($_POST['simpan'])) {
 
     if ($sejarah && $visimisi && $artilambang != '') {
         $query = "UPDATE profile_perguruan SET sejarah = '$sejarah', visi_misi = '$visimisi', arti_lambang = '$artilambang' WHERE id_profil_perguruan=1";
-        $queryact = mysqli_query($koneksi, $query);
+        $queryact = mysqli_query($conn, $query);
         echo ("<script>location.href = 'Profil_Perguruan.php';</script>");
     } else {
         echo ('<script>alert("Semua Kolom Harus Diisi !")</script>');
@@ -30,9 +30,9 @@ $bariss = mysqli_fetch_assoc($hasill);
 ?>
 
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $sql = "SELECT * FROM profile_perguruan pm";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 $data = mysqli_fetch_array($hasil);
 ?>
 

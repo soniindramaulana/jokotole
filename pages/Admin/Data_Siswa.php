@@ -1,16 +1,16 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 session_start();
 $id_admin = $_SESSION['id_aktor'];
 
 $data_query = "SELECT * from aktor where id_aktor = $id_admin";
-$hasil = mysqli_query($koneksi, $data_query);
+$hasil = mysqli_query($conn, $data_query);
 $row = mysqli_fetch_assoc($hasil);
 
 //melakukan query menampilkan data
 $data_semua_murid = "SELECT nama, gender, nama_jurusan, tingkatan, telepon, telepon_wali FROM aktor inner join jurusan on aktor.jurusan_id = jurusan.id_jurusan where role = 'Siswa' and status = 'tetap'";
-$hasil_1 = mysqli_query($koneksi, $data_semua_murid);
+$hasil_1 = mysqli_query($conn, $data_semua_murid);
 
 $no_semua = 1;
 ?>

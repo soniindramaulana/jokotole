@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 session_start();
 
 // Pastikan koneksi ke database sudah dibuat
@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $berat_badan = $_POST['berat_badan'];
     $tinggi_badan = $_POST['tinggi_badan'];
 
-    $query = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE nama_perlombaan='$nama_lomba'");
+    $query = mysqli_query($conn, "SELECT * FROM rekomendasi_lomba WHERE nama_perlombaan='$nama_lomba'");
     $lomba = mysqli_fetch_assoc($query);
     $id_lomba = $lomba['id_rekomendasi'];
     
@@ -31,11 +31,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $query = "INSERT INTO pengajuan_lomba (murid_id, rekomendasi_id, berat_badan, tinggi_badan, bukti_persetujuan_ortu, bukti_sehat, status_pengajuan) 
                   VALUES ('$id_murid', '$id_lomba', $berat_badan, $tinggi_badan, '$surat_ijin', '$surat_sehat', 'diproses')";
 
-        if (mysqli_query($koneksi, $query)) {
+        if (mysqli_query($conn, $query)) {
             echo "Data berhasil disimpan ke database.";
             header("Location: daftarpengajuanlomba_tanding.php");
         } else {
-            echo "Error: " . $query . "<br>" . mysqli_error($koneksi);
+            echo "Error: " . $query . "<br>" . mysqli_error($conn);
         }
     } else {
         echo "Gagal mengunggah atau menyimpan file.";
@@ -43,5 +43,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Tutup koneksi ke database
-mysqli_close($koneksi);
+mysqli_close($conn);
 ?>

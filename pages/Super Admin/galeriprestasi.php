@@ -1,9 +1,9 @@
 <?php
 session_start();
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $sql = "SELECT id_prestasi, nama_prestasi, tingkat_prestasi, deskripsi_prestasi, foto_prestasi, nama 
 FROM galeri_prestasi m, aktor p where m.murid_id=p.id_aktor";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 ?>
 
 <!DOCTYPE html>

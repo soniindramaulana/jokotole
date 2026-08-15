@@ -1,9 +1,9 @@
 <?php
 $id = $_GET['id'];
 
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $sql = "SELECT * FROM inventaris i WHERE id_inventaris = $id";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 $data = mysqli_fetch_array($hasil);
 ?>
 

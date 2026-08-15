@@ -1,7 +1,7 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $sql = "SELECT * FROM aktor ORDER BY id_aktor DESC LIMIT 1";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 $baris = mysqli_fetch_assoc($hasil);
 
 require_once __DIR__ . '/../../vendor/autoload.php';

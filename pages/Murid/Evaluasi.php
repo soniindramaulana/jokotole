@@ -1,30 +1,30 @@
 <?php
-    $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+    include_once '../Koneksi.php';
     
     session_start();
     $id_murid = $_SESSION['id_aktor'];
 
     //melakukan query menampilkan data
     $data_murid = "SELECT aktor.*, jurusan.nama_jurusan FROM aktor LEFT JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan WHERE aktor.id_aktor = $id_murid";
-    $hasil = mysqli_query($koneksi, $data_murid);
+    $hasil = mysqli_query($conn, $data_murid);
     $row = mysqli_fetch_assoc($hasil);
 
     $data_murid = "SELECT aktor.*, jurusan.nama_jurusan FROM aktor LEFT JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan WHERE aktor.id_aktor = $id_murid";
-    $tampil = mysqli_query($koneksi, $data_murid);
+    $tampil = mysqli_query($conn, $data_murid);
     
     // Ambil data dari tampil query
     $row = mysqli_fetch_assoc($tampil);
 
     //melakukan query menampilkan data
     $query_evaluasi = "SELECT nama, jadwal_latihan, jenis_latihan, ulasan_pelatih from evaluasi_diri inner join jadwal_latihan on evaluasi_diri.jadwal_latihan_id = jadwal_latihan.id_jadwal inner join aktor on aktor.id_aktor = evaluasi_diri.pelatih_id";
-    $hasil_evaluasi = mysqli_query($koneksi, $query_evaluasi);
+    $hasil_evaluasi = mysqli_query($conn, $query_evaluasi);
 
     $no = 1;
 
     // Ambil data aktor untuk sidebar
 $aktorr = $_SESSION['id_aktor'];
 $sqlAktor = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-$hasilAktor = mysqli_query($koneksi, $sqlAktor);
+$hasilAktor = mysqli_query($conn, $sqlAktor);
 $bariss = mysqli_fetch_assoc($hasilAktor);
 
 $warna = $bariss['jurusan_id'];

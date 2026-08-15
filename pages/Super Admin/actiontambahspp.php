@@ -1,5 +1,5 @@
 <?php
-$koneksi= mysqli_connect("localhost","root","","jokotole");
+include_once '../Koneksi.php';
 
 // $id_pembayaran = $_POST['id_pembayaran'];
 $murid_id = $_POST['murid_id'];
@@ -9,7 +9,7 @@ $status_bayar = $_POST['status_bayar'];
 
 $sql="INSERT INTO pembayaran_spp(murid_id,nominal_bayar,deadline_pembayaran,status_bayar) 
         VALUES ('$murid_id','$nominal_bayar','$deadline_pembayaran','belum lunas')";
-$hasil=mysqli_query($koneksi,$sql);
+$hasil=mysqli_query($conn,$sql);
 
 
 if ($hasil){

@@ -1,12 +1,12 @@
 <?php
 session_start();
-$koneksi=mysqli_connect("localhost","root","","jokotole");
+include_once '../Koneksi.php';
 $aktorr = $_SESSION['id_aktor'];
 $nama = $_SESSION['nama'];
 
 // Ambil data aktor untuk sidebar
 $sqlAktor = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-$hasilAktor = mysqli_query($koneksi, $sqlAktor);
+$hasilAktor = mysqli_query($conn, $sqlAktor);
 $bariss = mysqli_fetch_assoc($hasilAktor);
 
 $warna = $bariss['jurusan_id'];
@@ -129,7 +129,7 @@ if ($warna == '3') {
                                                 <?php     
                                                 $no = 1;                       
                                                 $data_materi = "SELECT * FROM materi";
-                                                $hasil = mysqli_query($koneksi, $data_materi);
+                                                $hasil = mysqli_query($conn, $data_materi);
                                                  while ($data_baru = mysqli_fetch_assoc($hasil)) { 
                                                 ?>
                                                     <tr class="kolom">

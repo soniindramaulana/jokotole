@@ -1,6 +1,6 @@
 <?php
 session_start();
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 // Pastikan pengguna sudah login dan role adalah Siswa
 if (!isset($_SESSION['nama']) || !isset($_SESSION['id_aktor']) || $_SESSION['role'] != 'Siswa') {
@@ -11,7 +11,7 @@ if (!isset($_SESSION['nama']) || !isset($_SESSION['id_aktor']) || $_SESSION['rol
 // Ambil data aktor untuk sidebar
 $aktorr = $_SESSION['id_aktor'];
 $sqlAktor = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-$hasilAktor = mysqli_query($koneksi, $sqlAktor);
+$hasilAktor = mysqli_query($conn, $sqlAktor);
 $bariss = mysqli_fetch_assoc($hasilAktor);
 
 $warna = $bariss['jurusan_id'];
@@ -84,11 +84,11 @@ if ($warna == '3') {
                                                 <label for="nama_lomba" class="form-label">Nama Lomba</label>
                                                 <select id="nama_lomba" name="nama_lomba" class="form-select" required>
                                                     <?php
-                                                    $query2 = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE jenis_perlombaan='2' OR jenis_perlombaan='seni'");
+                                                    $query2 = mysqli_query($conn, "SELECT * FROM rekomendasi_lomba WHERE jenis_perlombaan='2' OR jenis_perlombaan='seni'");
                                                     while ($row = mysqli_fetch_assoc($query2)) {
                                                         echo "<option value='" . $row['nama_perlombaan'] . "'>" . $row['nama_perlombaan'] . "</option>";
                                                     }
-                                                    mysqli_close($koneksi);
+                                                    mysqli_close($conn);
                                                     ?>
                                                 </select>
                                             </div>

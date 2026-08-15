@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 // $id_prestasi = $_POST['id_prestasi'];
 $nama_prestasi = $_POST['nama_prestasi'];
@@ -20,7 +20,7 @@ if ($foto_prestasi != "") {
         if (move_uploaded_file($file_tmp, '../../dist/img/prestasi/' . $foto_prestasi)) {
             $sql = "INSERT INTO galeri_prestasi (nama_prestasi, tingkat_prestasi, deskripsi_prestasi, foto_prestasi, murid_id) 
                     VALUES ('$nama_prestasi', '$tingkat_prestasi', '$deskripsi_prestasi', '$foto_prestasi', '$murid_id')";
-            $hasil = mysqli_query($koneksi, $sql);
+            $hasil = mysqli_query($conn, $sql);
         }
     } else {
         echo "<script>alert('Ekstensi file tidak diperbolehkan! Hanya PNG dan JPG.'); window.history.back();</script>";
@@ -30,14 +30,14 @@ if ($foto_prestasi != "") {
     // Jika tidak ada foto, insert tanpa foto
     $sql = "INSERT INTO galeri_prestasi (nama_prestasi, tingkat_prestasi, deskripsi_prestasi, murid_id) 
             VALUES ('$nama_prestasi', '$tingkat_prestasi', '$deskripsi_prestasi', '$murid_id')";
-    $hasil = mysqli_query($koneksi, $sql);
+    $hasil = mysqli_query($conn, $sql);
 }
 
 if ($hasil) {
     header("Location: galeriprestasi.php");
     exit;
 } else {
-    echo "<script>alert('Gagal menyimpan data: " . mysqli_error($koneksi) . "'); window.history.back();</script>";
+    echo "<script>alert('Gagal menyimpan data: " . mysqli_error($conn) . "'); window.history.back();</script>";
     exit;
 }
 ?>

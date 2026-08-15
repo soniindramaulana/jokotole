@@ -1,12 +1,12 @@
 <?php
 //menghubungkan dengan database
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 session_start();
 $id_admin = $_SESSION['id_aktor'];
 
 $data_query = "SELECT * from aktor where id_aktor = $id_admin";
-$hasil = mysqli_query($koneksi, $data_query);
+$hasil = mysqli_query($conn, $data_query);
 $row = mysqli_fetch_assoc($hasil);
 
 // Memanggil id edit dari file tampil_data.php
@@ -14,7 +14,7 @@ $id = $_GET["id_edit"];
 
 // Melakukan query untuk menampilkan data melalui nrp yang dipilih
 $sql = "SELECT * FROM materi WHERE id_materi='$id' ";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 ?>
 
 <!DOCTYPE html>

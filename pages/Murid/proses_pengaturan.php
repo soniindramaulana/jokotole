@@ -1,5 +1,5 @@
 <?php
-    $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+    include_once '../Koneksi.php';
 
     // if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //     if (isset($_FILES["image"])) {
@@ -58,21 +58,21 @@
         // Lakukan validasi data di sini jika diperlukan
 
         // Update data pengguna ke database
-        $koneksi = mysqli_connect("localhost", "username_db", "password_db", "jokotole");
+        include_once '../Koneksi.php';
 
-        if (!$koneksi) {
+        if (!$conn) {
             die("Koneksi database gagal: " . mysqli_connect_error());
         }
 
         $query = "UPDATE aktor SET password='$password', nama='$nama', tanggal_lahir='$tanggal_lahir', email='$email', telepon='$telepon', gender='$gender', alamat='$alamat', foto='$foto', telepon_wali='$telepon_wali', tingkatan='$tingkatan' WHERE username='$username'";
-        $hasil = mysqli_query($koneksi, $query);
+        $hasil = mysqli_query($conn, $query);
 
         if ($hasil) {
             echo "Data berhasil diupdate.";
         } else {
-            echo "Error: " . $query . "<br>" . mysqli_error($koneksi);
+            echo "Error: " . $query . "<br>" . mysqli_error($conn);
         }
 
-        mysqli_close($koneksi);
+        mysqli_close($conn);
     }
     ?>

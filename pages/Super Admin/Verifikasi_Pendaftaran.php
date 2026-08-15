@@ -1,20 +1,20 @@
 <?php
 //menghubungkan dengan database
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 session_start();
 $id_admin = $_SESSION['id_aktor'];
 
 $data_query = "SELECT * from aktor where id_aktor = $id_admin";
-$tampil_aktor = mysqli_query($koneksi, $data_query);
+$tampil_aktor = mysqli_query($conn, $data_query);
 $row = mysqli_fetch_assoc($tampil_aktor);
 
 //melakukan query menampilkan data
 $data_semua_murid = "SELECT nama, gender, nama_jurusan, tingkatan, telepon, telepon_wali FROM aktor inner join jurusan on aktor.jurusan_id = jurusan.id_jurusan where role = 'Siswa' and status = 'tetap'";
-$hasil_1 = mysqli_query($koneksi, $data_semua_murid);
+$hasil_1 = mysqli_query($conn, $data_semua_murid);
 
 $data_murid_baru = "SELECT * FROM aktor where role = 'Siswa' and status = 'calon'";
-$hasil_2 = mysqli_query($koneksi, $data_murid_baru);
+$hasil_2 = mysqli_query($conn, $data_murid_baru);
 
 $no_semua = 1;
 
@@ -24,7 +24,7 @@ if (isset($_GET['id_edit'])) {
 
     // Melakukan query untuk mengubah status menjadi 'tetap'
     $query = "UPDATE aktor SET status = 'tetap' WHERE id_aktor = $id_aktor";
-    $result = mysqli_query($koneksi, $query);
+    $result = mysqli_query($conn, $query);
 
     if ($result) {
         $_SESSION['success'] = "Berhasil menetapkan siswa baru !";
@@ -42,7 +42,7 @@ if (isset($_GET['id_hapus'])) {
 
     // Melakukan query untuk menghapus data sesuai id yang dipilih
     $hapus_data = "DELETE FROM aktor WHERE id_aktor='$id' ";
-    $hasil = mysqli_query($koneksi, $hapus_data);
+    $hasil = mysqli_query($conn, $hapus_data);
 
     if ($hasil) {
         $_SESSION['success'] = "Berhasil menghapus calon siswa !";

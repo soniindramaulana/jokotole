@@ -1,19 +1,19 @@
 <?php
 //menghubungkan dengan database
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 session_start();
 $id_admin = $_SESSION['id_aktor'];
 
 $data_query = "SELECT * from aktor where id_aktor = $id_admin";
-$hasil = mysqli_query($koneksi, $data_query);
+$hasil = mysqli_query($conn, $data_query);
 $row = mysqli_fetch_assoc($hasil);
 
 $query_jadwal = "SELECT * FROM jadwal_latihan";
 $query_murid = "SELECT * FROM aktor where role = 'Siswa'";
 
-$tampil = mysqli_query($koneksi, $query_jadwal);
-$tampil2 = mysqli_query($koneksi, $query_murid);
+$tampil = mysqli_query($conn, $query_jadwal);
+$tampil2 = mysqli_query($conn, $query_murid);
 
 if (isset($_POST["kirim"])) {
     $jadwal = $_POST["id_jadwal"];
@@ -22,7 +22,7 @@ if (isset($_POST["kirim"])) {
 
 
     $tambah_data = "INSERT INTO evaluasi_diri (murid_id, pelatih_id, jadwal_latihan_id, ulasan_pelatih) VALUES ('$murid', '$id_admin', '$jadwal', '$ulasan')";
-    $hasil = mysqli_query($koneksi, $tambah_data);
+    $hasil = mysqli_query($conn, $tambah_data);
 
     if ($hasil) {
         $_SESSION['success'] = "Berhasil memberikan evaluasi!";

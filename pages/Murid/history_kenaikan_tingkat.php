@@ -1,7 +1,7 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $sql = "SELECT * FROM kenaikan_tingkat k";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 ?>
 
 <?php
@@ -10,12 +10,12 @@ require_once("../Koneksi.php");
 ?>
 
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $id_murid = $_SESSION['id_aktor'];
 $sql = "SELECT a.nama,k.* FROM kelayakan_naik_tingkat k INNER JOIN aktor a ON k.murid_id = a.id_aktor WHERE murid_id = $id_murid";
 // $sql = "SELECT COUNT(*) FROM kelayakan_naik_tingkat WHERE murid_id = SESSION['murid_id']";
 // $tampil1 = mysqli_query($koneksi2, $sql1);
-$tampil = mysqli_query($koneksi, $sql);
+$tampil = mysqli_query($conn, $sql);
 
 $colorDictionary = array(
     'MERAH1' => 'red',
@@ -42,8 +42,8 @@ function translateColor($colorName, $colorDictionary)
 $sql1 = "SELECT tingkatan FROM aktor WHERE id_aktor = $id_murid";
 // $sql1 = "SELECT tingkatan FROM aktor WHERE id_aktor = SESSION['murid_id']";
 $sql2 = "SELECT COUNT(*) AS JUMLAH FROM kelayakan_naik_tingkat WHERE murid_id = $id_murid";
-$tampil1 = mysqli_query($koneksi, $sql1);
-$tampil2 = mysqli_query($koneksi, $sql2);
+$tampil1 = mysqli_query($conn, $sql1);
+$tampil2 = mysqli_query($conn, $sql2);
 
 // Loop melalui hasil query dan terjemahkan warna
 while ($data = mysqli_fetch_array($tampil1)) {
@@ -189,9 +189,9 @@ while ($data1 = mysqli_fetch_array($tampil2)) {
 
         <?php
         $aktorr = $_SESSION['id_aktor'];
-        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+        include_once '../Koneksi.php';
         $sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-        $hasil = mysqli_query($koneksi, $sql);
+        $hasil = mysqli_query($conn, $sql);
         ?>
         <?php
         $baris = mysqli_fetch_assoc($hasil);

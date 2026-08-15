@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 session_start();
 $id_admin = $_SESSION['id_aktor'];
@@ -9,7 +9,7 @@ $data_query = "SELECT aktor.*, jurusan.nama_jurusan
                 FROM aktor
                 LEFT JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan
                 WHERE aktor.id_aktor = $id_admin";
-$hasil = mysqli_query($koneksi, $data_query);
+$hasil = mysqli_query($conn, $data_query);
 
 // Ambil data dari hasil query
 $row = mysqli_fetch_assoc($hasil);
@@ -27,7 +27,7 @@ if (isset($_POST['kirim'])) {
     $alamat = $_POST["alamat"];
 
     $edit_data = "UPDATE aktor set nama = '$nama', tanggal_lahir = '$tanggal_lahir', email = '$email', telepon = '$telepon', gender = '$gender', alamat = '$alamat', username = '$username', password = '$password' where id_aktor = $id_admin";
-    $update_data = mysqli_query($koneksi, $edit_data);
+    $update_data = mysqli_query($conn, $edit_data);
 
     if ($update_data) {
         $_SESSION['success'] = "Profile berhasil diupdate !";
@@ -56,7 +56,7 @@ if (isset($_POST['submit'])) {
         if (move_uploaded_file($temp_file, $target_file)) {
             // Gambar berhasil diunggah, sekarang Anda dapat menyimpan nama file gambar ini ke database
             $edit_foto = "UPDATE aktor SET foto = '$db_foto' WHERE id_aktor = $id_admin"; // Ganti 1 dengan ID yang sesuai
-            $update_foto = mysqli_query($koneksi, $edit_foto);
+            $update_foto = mysqli_query($conn, $edit_foto);
 
             if ($update_foto) {
                 $_SESSION['success'] = "Foto rofile berhasil diupdate !";

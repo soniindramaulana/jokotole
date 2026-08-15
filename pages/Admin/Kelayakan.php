@@ -1,7 +1,7 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $query_murid = "SELECT * FROM kelayakan_naik_tingkat inner join aktor on kelayakan_naik_tingkat.murid_id= aktor.id_aktor  where role='Siswa'";
-$hasil = mysqli_query($koneksi, $query_murid);
+$hasil = mysqli_query($conn, $query_murid);
 ?>
 
 <?php

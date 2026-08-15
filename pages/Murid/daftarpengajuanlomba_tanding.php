@@ -119,9 +119,9 @@
             <?php
             session_start();
             $aktorr = $_SESSION['id_aktor'];
-            $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+            include_once '../Koneksi.php';
             $sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-            $hasil = mysqli_query($koneksi, $sql);
+            $hasil = mysqli_query($conn, $sql);
             ?>
             <?php
             $baris = mysqli_fetch_assoc($hasil);
@@ -193,9 +193,9 @@
                 <div class="list_item">
                     <?php
                         $id = $_SESSION['id_aktor'];
-                        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                        include_once '../Koneksi.php';
                         $sql = "SELECT * FROM aktor a WHERE id_aktor = $id";
-                        $hasil = mysqli_query($koneksi, $sql);
+                        $hasil = mysqli_query($conn, $sql);
                     ?>
                     <?php
                         $baris = mysqli_fetch_assoc($hasil);
@@ -226,9 +226,9 @@
                 <div class="list_item">
                     <?php
                         $id = $_SESSION['id_aktor'];
-                        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                        include_once '../Koneksi.php';
                         $sql = "SELECT * FROM aktor a WHERE id_aktor = $id";
-                        $hasil = mysqli_query($koneksi, $sql);
+                        $hasil = mysqli_query($conn, $sql);
                     ?>
                     <?php
                         $baris = mysqli_fetch_assoc($hasil);
@@ -305,12 +305,12 @@
                                             
                                             <?php
                                             // Tampilkan data dalam tabel
-                                            $lomba = mysqli_query($koneksi, "SELECT * FROM pengajuan_lomba WHERE murid_id='$id'");
+                                            $lomba = mysqli_query($conn, "SELECT * FROM pengajuan_lomba WHERE murid_id='$id'");
                                             
                                             while ($row = mysqli_fetch_assoc($lomba)) {
                                                 // Ambil informasi lomba berdasarkan id lomba
                                                 $id_lomba = $row['rekomendasi_id'];
-                                                $query_lomba = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE id_rekomendasi='$id_lomba'");
+                                                $query_lomba = mysqli_query($conn, "SELECT * FROM rekomendasi_lomba WHERE id_rekomendasi='$id_lomba'");
                                                 $data_lomba = mysqli_fetch_assoc($query_lomba);
 
                                                 echo "<tr>";

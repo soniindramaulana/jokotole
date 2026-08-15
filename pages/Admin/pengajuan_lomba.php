@@ -15,9 +15,9 @@ if (!isset($_SESSION['nama']) && !isset($_SESSION['id_aktor'])) {
     header("Location: ../../index.php");
 }
 $aktorr = $_SESSION['id_aktor'];
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 $sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-$hasill = mysqli_query($koneksi, $sql);
+$hasill = mysqli_query($conn, $sql);
 $bariss = mysqli_fetch_assoc($hasill);
 ?>
 <!DOCTYPE html>
@@ -113,14 +113,14 @@ $bariss = mysqli_fetch_assoc($hasill);
                                             </thead>
                                             <tbody>
                                                 <?php
-                                                // include '../config.php';
-                                                $query = mysqli_query($koneksi, "SELECT * FROM pengajuan_lomba ");
+                                                // include_once '../Koneksi.php';
+                                                $query = mysqli_query($conn, "SELECT * FROM pengajuan_lomba ");
                                                 while ($row = mysqli_fetch_assoc($query)) {
                                                     // Ambil informasi lomba berdasarkan id lomba
                                                     $id_murid = $row['murid_id'];
                                                     $id_lomba = $row['rekomendasi_id'];
-                                                    $query_murid = mysqli_query($koneksi, "SELECT * FROM aktor WHERE id_aktor='$id_murid'");
-                                                    $query_lomba = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE id_rekomendasi='$id_lomba'");
+                                                    $query_murid = mysqli_query($conn, "SELECT * FROM aktor WHERE id_aktor='$id_murid'");
+                                                    $query_lomba = mysqli_query($conn, "SELECT * FROM rekomendasi_lomba WHERE id_rekomendasi='$id_lomba'");
                                                     $data_murid = mysqli_fetch_assoc($query_murid);
                                                     $data_lomba = mysqli_fetch_assoc($query_lomba);
 

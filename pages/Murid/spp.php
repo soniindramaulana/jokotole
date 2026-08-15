@@ -1,13 +1,13 @@
 <?php
 session_start();
-$koneksi=mysqli_connect("localhost","root","","jokotole");
+include_once '../Koneksi.php';
 $aktorr = $_SESSION['id_aktor'];
 $nama = $_SESSION['nama'];
 // $sql="SELECT id_pembayaran, nama, tanggal_bayar, nominal_bayar, deadline_pembayaran, status_bayar FROM pembayaran_spp m, aktor p where m.murid_id=p.id_aktor AND p.nama = '$nama' order by deadline_pembayaran, nama";
                                                 
 // Ambil data aktor untuk sidebar
 $sqlAktor = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-$hasilAktor = mysqli_query($koneksi, $sqlAktor);
+$hasilAktor = mysqli_query($conn, $sqlAktor);
 $bariss = mysqli_fetch_assoc($hasilAktor);
 
 $warna = $bariss['jurusan_id'];
@@ -136,7 +136,7 @@ if ($warna == '3') {
                                                             INNER JOIN aktor a ON p.murid_id = a.id_aktor
                                                             WHERE p.murid_id = $aktorr";
 
-                                                    $hasil = mysqli_query($koneksi, $sql);
+                                                    $hasil = mysqli_query($conn, $sql);
                                                     $i = 1;
                                                     while ($baris = mysqli_fetch_assoc($hasil)) {
                                                         echo "<tr>

@@ -68,9 +68,9 @@
 
                 <?php
                 $id = $_SESSION['id_aktor'];
-                $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                include_once '../../Koneksi.php';
                 $sql = "SELECT * FROM aktor a WHERE id_aktor = $id";
-                $hasil = mysqli_query($koneksi, $sql);
+                $hasil = mysqli_query($conn, $sql);
                 $baris = mysqli_fetch_assoc($hasil);
                 $pengajuan = $baris['jurusan_id'];
                 

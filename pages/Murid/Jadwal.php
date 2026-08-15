@@ -1,6 +1,6 @@
 <?php
 session_start();
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 // Pastikan pengguna sudah login dan role adalah Siswa
 if (!isset($_SESSION['nama']) || !isset($_SESSION['id_aktor']) || $_SESSION['role'] != 'Siswa') {
@@ -10,13 +10,13 @@ if (!isset($_SESSION['nama']) || !isset($_SESSION['id_aktor']) || $_SESSION['rol
 
 // Query untuk mengambil semua jadwal latihan dan nama pelatihnya
 $jadwalLatihan = "SELECT jl.*, a.nama AS nama_pelatih FROM jadwal_latihan jl JOIN aktor a ON jl.pelatih_id = a.id_aktor";
-$hasilJadwal = mysqli_query($koneksi, $jadwalLatihan);
+$hasilJadwal = mysqli_query($conn, $jadwalLatihan);
 
 
 // Ambil data aktor untuk sidebar
 $aktorr = $_SESSION['id_aktor'];
 $sqlAktor = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-$hasilAktor = mysqli_query($koneksi, $sqlAktor);
+$hasilAktor = mysqli_query($conn, $sqlAktor);
 $bariss = mysqli_fetch_assoc($hasilAktor);
 
 $warna = $bariss['jurusan_id'];

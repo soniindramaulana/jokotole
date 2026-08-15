@@ -1,6 +1,6 @@
 <?php
 session_start();
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 // Pastikan pengguna sudah login dan role adalah Admin atau Pelatih
 if (!isset($_SESSION['nama']) || !isset($_SESSION['id_aktor']) || ($_SESSION['role'] != 'Admin')) {
@@ -24,10 +24,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Kode yang benar:
         $sql_add = "INSERT INTO jadwal_latihan (pelatih_id, nama_latihan, jenis_latihan, deskripsi_latihan, jadwal_latihan) VALUES ('$pelatih_id', '$nama_latihan', '$jenis_latihan', '$deskripsi_latihan', '$jadwal_latihan')";
 
-        if (mysqli_query($koneksi, $sql_add)) {
+        if (mysqli_query($conn, $sql_add)) {
             $_SESSION['message'] = 'Jadwal berhasil ditambahkan!';
         } else {
-            $_SESSION['error'] = 'Error: ' . mysqli_error($koneksi);
+            $_SESSION['error'] = 'Error: ' . mysqli_error($conn);
         }
         header("Location: Jadwal.php");
         exit();
@@ -41,10 +41,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $sql_edit = "UPDATE jadwal_latihan SET pelatih_id='$pelatih_id', nama_latihan='$nama_latihan', jenis_latihan='$jenis_latihan', deskripsi_latihan='$deskripsi_latihan', jadwal_latihan='$jadwal_latihan' WHERE id_jadwal='$id_jadwal'";
 
-        if (mysqli_query($koneksi, $sql_edit)) {
+        if (mysqli_query($conn, $sql_edit)) {
             $_SESSION['message'] = 'Jadwal berhasil diupdate!';
         } else {
-            $_SESSION['error'] = 'Error: ' . mysqli_error($koneksi);
+            $_SESSION['error'] = 'Error: ' . mysqli_error($conn);
         }
         header("Location: Jadwal.php");
         exit();
@@ -53,10 +53,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $sql_delete = "DELETE FROM jadwal_latihan WHERE id_jadwal='$id_jadwal'";
 
-        if (mysqli_query($koneksi, $sql_delete)) {
+        if (mysqli_query($conn, $sql_delete)) {
             $_SESSION['message'] = 'Jadwal berhasil dihapus!';
         } else {
-            $_SESSION['error'] = 'Error: ' . mysqli_error($koneksi);
+            $_SESSION['error'] = 'Error: ' . mysqli_error($conn);
         }
         header("Location: Jadwal.php");
         exit();
@@ -65,11 +65,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 // Query untuk menampilkan jadwal latihan berdasarkan pelatih_id yang sedang login
 $sql = "SELECT jl.*, a.nama AS nama_pelatih FROM jadwal_latihan jl JOIN aktor a ON jl.pelatih_id = a.id_aktor WHERE jl.pelatih_id = $aktorId";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 
 // Query untuk mengambil semua aktor dengan role Admin/Pelatih untuk dropdown (opsional, tergantung kebutuhan)
 $sql2 = "SELECT id_aktor, nama FROM aktor WHERE role = 'Admin'";
-$tampil2 = mysqli_query($koneksi, $sql2);
+$tampil2 = mysqli_query($conn, $sql2);
 ?>
 
 <!DOCTYPE html>

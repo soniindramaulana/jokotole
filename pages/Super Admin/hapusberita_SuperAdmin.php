@@ -1,6 +1,6 @@
 <?php
 // Pastikan Anda sudah memiliki koneksi ke database, atau tambahkan koneksi ke database di sini.
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 // Periksa apakah parameter 'id' telah dikirim melalui metode GET
 if (isset($_GET['id'])) {
@@ -9,7 +9,7 @@ if (isset($_GET['id'])) {
 
     // Lakukan penghapusan berita dari database
     $query = "DELETE FROM berita WHERE id_berita = $id_berita";
-    $result = mysqli_query($koneksi, $query);
+    $result = mysqli_query($conn, $query);
 
     if ($result) {
         // Berita berhasil dihapus

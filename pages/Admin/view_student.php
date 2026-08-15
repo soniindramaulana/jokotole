@@ -1,10 +1,10 @@
 <?php
     //menghubungkan dengan database
-    include "../config.php";
+    include_once '../Koneksi.php';
 
     //melakukan query menampilkan data
     $data_semua_murid = "SELECT nama, gender, nama_jurusan, tingkatan, telepon, telepon_wali FROM aktor inner join jurusan on aktor.jurusan_id = jurusan.id_jurusan where role = 'murid' and status = 'tetap'";
-    $hasil_1 = mysqli_query($koneksi, $data_semua_murid);
+    $hasil_1 = mysqli_query($conn, $data_semua_murid);
 
     $no_semua = 1;
 ?>

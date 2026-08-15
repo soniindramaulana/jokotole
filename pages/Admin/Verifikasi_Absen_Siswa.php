@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $selectedJadwal = $_POST["id_jadwal"];
     $sql = "SELECT jadwal_latihan.jadwal_latihan, absensi.* FROM absensi INNER JOIN jadwal_latihan ON absensi.jadwal_latihan_id = jadwal_latihan.id_jadwal WHERE jadwal_latihan.id_jadwal = $selectedJadwal";
@@ -7,15 +7,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sql = "SELECT jadwal_latihan.jadwal_latihan, absensi.* FROM absensi INNER JOIN jadwal_latihan ON absensi.jadwal_latihan_id = jadwal_latihan.id_jadwal";
 }
 $sql2 = "SELECT * FROM jadwal_latihan";
-$tampil = mysqli_query($koneksi, $sql);
-$tampil2 = mysqli_query($koneksi, $sql2);
+$tampil = mysqli_query($conn, $sql);
+$tampil2 = mysqli_query($conn, $sql2);
 
 if (isset($_GET['id_edit'])) {
     $id_absensi = $_GET['id_edit'];
 
     // Logika verifikasi data, misalnya mengubah status_absensi menjadi "Terverifikasi"
     $sql = "UPDATE absensi SET status_absensi = 'ACC' WHERE id_absensi = $id_absensi";
-    mysqli_query($koneksi, $sql);
+    mysqli_query($conn, $sql);
 
     // Redirect kembali ke halaman utama
     header("Location: Verifikasi_Absen_Siswa.php");
@@ -26,7 +26,7 @@ if (isset($_GET['id_hapus'])) {
 
     // Logika hapus data
     $sql = "DELETE FROM absensi WHERE id_absensi = $id_absensi";
-    mysqli_query($koneksi, $sql);
+    mysqli_query($conn, $sql);
 
     // Redirect kembali ke halaman utama
     header("Location: Verifikasi_Absen_Siswa.php");

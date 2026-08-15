@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 $id_aktor = $_POST['id_aktor'];
 $jurusan_id = $_POST['jurusan_id'];
@@ -30,7 +30,7 @@ if ($foto != "") {
         username, password, status, foto, role) 
         VALUES ('$id_aktor','$jurusan_id','$nama','$tanggal_lahir','$email','$telepon','$gender','$alamat','$telepon_wali',
         '$tingkatan','$username','$password','$status','$foto','$role')";
-        $hasil = mysqli_query($koneksi, $sql);
+        $hasil = mysqli_query($conn, $sql);
     }
 }
 

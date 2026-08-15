@@ -4,9 +4,9 @@ session_start();
 if (!isset($_SESSION['nama']) && !isset($_SESSION['id_aktor'])) {
     header("Location: index.php");
 }
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once 'pages/Koneksi.php';
 $sql = "SELECT * FROM aktor a";
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 require_once("pages/Koneksi.php");
 if (isset($_POST['submit'])) {
     $nama = $_POST['nama'];
@@ -16,17 +16,17 @@ if (isset($_POST['submit'])) {
 
     if (!empty($message)) {
         $query = "INSERT INTO message VALUES('','$id_aktor','$nama','$email','$message','')";
-        $queryact = mysqli_query($koneksi, $query);
+        $queryact = mysqli_query($conn, $query);
         echo ("<script>location.href = 'home.php';</script>");
     }
 }
 
 ?>
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once 'pages/Koneksi.php';
 
 $data_materi = "SELECT * FROM materi";
-$hasil_materi = mysqli_query($koneksi, $data_materi);
+$hasil_materi = mysqli_query($conn, $data_materi);
 ?>
 
 
@@ -175,36 +175,36 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
 
             if (!empty($message)) {
                 $query = "INSERT INTO message VALUES('','$id_aktor','$nama','$email','$message','')";
-                $queryact = mysqli_query($koneksi, $query);
+                $queryact = mysqli_query($conn, $query);
                 echo ("<script>location.href = 'home.php';</script>");
             }
         }
 
         $tgl = "SELECT CONCAT(DATE_FORMAT(NOW(), '%M'), ' ',  YEAR(NOW())) AS tanggal";
-        $tanggal = mysqli_query($koneksi, $tgl);
+        $tanggal = mysqli_query($conn, $tgl);
         $tgll = mysqli_fetch_assoc($tanggal);
         $bulan = $tgll['tanggal'];
 
         $id_aktor = $_SESSION['id_aktor'];
 
         $deadline_spp = "SELECT deadline_pembayaran AS deadline FROM pembayaran_spp WHERE murid_id = $id_aktor AND bulan = '$bulan'";
-        $ds = mysqli_query($koneksi, $deadline_spp);
+        $ds = mysqli_query($conn, $deadline_spp);
         $dspp = mysqli_fetch_assoc($ds);
         $deadline = $dspp['deadline'];
 
 
         $status_bayar = "SELECT status_bayar AS sb FROM pembayaran_spp WHERE murid_id = $id_aktor AND bulan = '$bulan'";
-        $sb = mysqli_query($koneksi, $status_bayar);
+        $sb = mysqli_query($conn, $status_bayar);
         $status_byr = mysqli_fetch_assoc($sb);
         $s_b = $status_byr['sb'];
 
         $harini = "SELECT DATE_FORMAT(CURDATE(), '%Y-%m-%d') AS tanggal_hari_ini";
-        $hi = mysqli_query($koneksi, $harini);
+        $hi = mysqli_query($conn, $harini);
         $hr_ini = mysqli_fetch_assoc($hi);
         $hari_ini = $hr_ini['tanggal_hari_ini'];
 
         $selisih_tgl = "SELECT DATEDIFF('$hari_ini', '$deadline') AS selisih_hari";
-        $st = mysqli_query($koneksi, $selisih_tgl);
+        $st = mysqli_query($conn, $selisih_tgl);
         $selisih_tanggal = mysqli_fetch_assoc($st);
         $slsh_tgl = $selisih_tanggal['selisih_hari'];
 
@@ -231,7 +231,7 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
                             <div class="icon"><i class="bi bi-database"></i></div>
                             <?php
                             $sql = "SELECT COUNT(*) as jumlah_siswa FROM aktor WHERE role = 'siswa'";
-                            $hasil = mysqli_query($koneksi, $sql);
+                            $hasil = mysqli_query($conn, $sql);
                             $data = mysqli_fetch_assoc($hasil);
                             $jumlahSiswa = $data['jumlah_siswa'];
                             ?>
@@ -251,7 +251,7 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
               JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan
               WHERE jurusan.id_jurusan = 2 AND aktor.role = 'Siswa';
               ";
-                            $hasil3 = mysqli_query($koneksi, $sql3);
+                            $hasil3 = mysqli_query($conn, $sql3);
                             $data3 = mysqli_fetch_assoc($hasil3);
                             $jumlahSiswaTanding = $data3['tanding'];
                             ?>
@@ -270,7 +270,7 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
               JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan
               WHERE jurusan.id_jurusan = 3 AND aktor.role = 'Siswa';
               ";
-                            $hasil3 = mysqli_query($koneksi, $sql3);
+                            $hasil3 = mysqli_query($conn, $sql3);
                             $data3 = mysqli_fetch_assoc($hasil3);
                             $jumlahSiswaSeni = $data3['seni'];
                             ?>
@@ -288,7 +288,7 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
               JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan
               WHERE jurusan.id_jurusan = 1 AND aktor.role = 'Siswa';
               ";
-                            $hasil4 = mysqli_query($koneksi, $sql4);
+                            $hasil4 = mysqli_query($conn, $sql4);
                             $data4 = mysqli_fetch_assoc($hasil4);
                             $BelumMenentukan = $data4['belum'];
                             ?>
@@ -328,9 +328,9 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
                         <h3 style="background-color: dimgrey; color:yellow; padding:2%; border-radius:20px; border:4px solid white;">Sejarah</h3>
                         <p class="fst-italic" style="text-align: justify;">
                             <?php
-                            $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                            include_once 'pages/Koneksi.php';
                             $sql = "SELECT * FROM profile_perguruan pm";
-                            $hasil = mysqli_query($koneksi, $sql);
+                            $hasil = mysqli_query($conn, $sql);
                             $baris = mysqli_fetch_assoc($hasil);
                             echo $baris['sejarah']
                             ?>
@@ -606,7 +606,7 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
                                     <div class="col-md-12" style="color: black;">
                                         <?php
                                         $sql = "SELECT * FROM message m WHERE id_aktor = $aktorr";
-                                        $hasil = mysqli_query($koneksi, $sql);
+                                        $hasil = mysqli_query($conn, $sql);
                                         $no = 1;
                                         while ($baris = mysqli_fetch_assoc($hasil)) {
                                         ?>
@@ -641,10 +641,10 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
 
                     
                         <?php
-                            $koneksi=mysqli_connect("localhost","root","","jokotole");
+                            include_once 'pages/Koneksi.php';
                             $sql_galeri="SELECT id_prestasi, nama_prestasi, tingkat_prestasi, deskripsi_prestasi, foto_prestasi, nama 
                             FROM galeri_prestasi m, aktor p where m.murid_id=p.id_aktor";
-                            $hasil_galeri=mysqli_query($koneksi,$sql_galeri);
+                            $hasil_galeri=mysqli_query($conn,$sql_galeri);
                         ?>
 
                         <?php
@@ -669,10 +669,10 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
         <!-- Section Materi -->
         <section id="materi" style="min-height: 100vh;">  
             <?php
-                $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                include_once 'pages/Koneksi.php';
 
                 $data_materi = "SELECT * FROM materi";
-                $hasil_materi = mysqli_query($koneksi, $data_materi);
+                $hasil_materi = mysqli_query($conn, $data_materi);
             ?>  
             <div class="container">
                 <div class="section-header">
@@ -719,8 +719,8 @@ $hasil_materi = mysqli_query($koneksi, $data_materi);
                 <!-- <div class="container"> -->
                 <div class="row">
                     <?php
-                    $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
-                    $daftar = mysqli_query($koneksi, "select * from berita");
+                    include_once 'pages/Koneksi.php';
+                    $daftar = mysqli_query($conn, "select * from berita");
                     while ($hasil = mysqli_fetch_array($daftar)) {
                     ?>
                         <div class="col-md-6" style=" margin-bottom: 40px;">

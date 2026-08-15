@@ -11,13 +11,13 @@ $bariss = mysqli_fetch_assoc($hasill);
 
 ?>
 <?php
-$koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+include_once '../Koneksi.php';
 
 
 $id_admin = $_SESSION['id_aktor'];
 
 $data_query = "SELECT * from aktor where id_aktor = $id_admin";
-$hasil = mysqli_query($koneksi, $data_query);
+$hasil = mysqli_query($conn, $data_query);
 $row = mysqli_fetch_assoc($hasil);
 
 //melakukan query menampilkan data
@@ -27,7 +27,7 @@ INNER JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan
 INNER JOIN kelayakan_naik_tingkat ON aktor.id_aktor = kelayakan_naik_tingkat.murid_id
 WHERE role = 'Siswa' AND status = 'tetap' AND kelayakan_naik_tingkat.status_kelayakan = 'layak';
 ";
-$hasil_1 = mysqli_query($koneksi, $data_semua_murid);
+$hasil_1 = mysqli_query($conn, $data_semua_murid);
 
 $no_semua = 1;
 ?>
@@ -289,9 +289,9 @@ $no_semua = 1;
                                                     <td><?php echo $murid_tetap["status_kelayakan"]; ?></td>
                                                     <td>
                                                         <?php
-                                                        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                                                        include_once '../Koneksi.php';
                                                         $sql = "SELECT * FROM ujian u";
-                                                        $hasil = mysqli_query($koneksi, $sql);
+                                                        $hasil = mysqli_query($conn, $sql);
                                                         $data = mysqli_fetch_array($hasil);
                                                         $nilai = $data["nilai_fisik"];
                                                         $ket = $data['keterangan'];

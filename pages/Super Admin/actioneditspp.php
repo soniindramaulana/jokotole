@@ -1,5 +1,5 @@
 <?php
-$koneksi = mysqli_connect("localhost","root","","jokotole");
+include_once '../Koneksi.php';
 
 $id_pembayaran = $_POST['id_pembayaran'];
 $tanggal_bayar = $_POST['tanggal_bayar'];
@@ -12,7 +12,7 @@ $sql ="UPDATE pembayaran_spp SET
        deadline_pembayaran = '$deadline_pembayaran'
         WHERE id_pembayaran = $id_pembayaran";
 
-$hasil = mysqli_query($koneksi, $sql);
+$hasil = mysqli_query($conn, $sql);
 
 if ($hasil){
     header("location:spp.php");

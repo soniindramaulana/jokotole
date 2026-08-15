@@ -94,9 +94,9 @@
         <div class="sidebar">
             <?php
             $aktorr = $_SESSION['id_aktor'];
-            $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+            include_once '../Koneksi.php';
             $sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-            $hasil = mysqli_query($koneksi, $sql);
+            $hasil = mysqli_query($conn, $sql);
             ?>
             <?php
             $baris = mysqli_fetch_assoc($hasil);
@@ -168,9 +168,9 @@
                 <div class="list_item">
                     <?php
                         $id = $_SESSION['id_aktor'];
-                        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                        include_once '../Koneksi.php';
                         $sql = "SELECT * FROM aktor a WHERE id_aktor = $id";
-                        $hasil = mysqli_query($koneksi, $sql);
+                        $hasil = mysqli_query($conn, $sql);
                     ?>
                     <?php
                         $baris = mysqli_fetch_assoc($hasil);
@@ -201,9 +201,9 @@
                 <div class="list_item">
                     <?php
                         $id = $_SESSION['id_aktor'];
-                        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+                        include_once '../Koneksi.php';
                         $sql = "SELECT * FROM aktor a WHERE id_aktor = $id";
-                        $hasil = mysqli_query($koneksi, $sql);
+                        $hasil = mysqli_query($conn, $sql);
                     ?>
                     <?php
                         $baris = mysqli_fetch_assoc($hasil);
@@ -277,13 +277,13 @@
                                             <label for="nama_lomba">Nama Lomba:</label>
                                             <select id="nama_lomba" name="nama_lomba" required>
                                                 <?php
-                                                $query2 = mysqli_query($koneksi, "SELECT * FROM rekomendasi_lomba WHERE jenis_perlombaan='2' OR jenis_perlombaan='seni'");
+                                                $query2 = mysqli_query($conn, "SELECT * FROM rekomendasi_lomba WHERE jenis_perlombaan='2' OR jenis_perlombaan='seni'");
                                                 // Tampilkan hasil query sebagai opsi dalam elemen select
                                                 while ($row = mysqli_fetch_assoc($query2)) {
                                                     echo "<option value='" . $row['nama_perlombaan'] . "'>" . $row['nama_perlombaan'] . "</option>";
                                                 }
                                                 // Tutup koneksi ke database
-                                                mysqli_close($koneksi);
+                                                mysqli_close($conn);
                                                 ?>
                                             </select>
                                             <label for="berat_badan">Berat Badan (kg):</label>

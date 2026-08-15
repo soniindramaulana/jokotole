@@ -45,9 +45,9 @@
             header("Location: ../../index.php");
         }
         $aktorr = $_SESSION['id_aktor'];
-        $koneksi = mysqli_connect('localhost', 'urbeing1_jokotole_user', 'jokotoleuser0', 'urbeing1_jokotole');
+        include_once '../Koneksi.php';
         $sql = "SELECT * FROM aktor a WHERE id_aktor = $aktorr";
-        $hasill = mysqli_query($koneksi, $sql);
+        $hasill = mysqli_query($conn, $sql);
         $bariss = mysqli_fetch_assoc($hasill);
         ?>
 
@@ -77,7 +77,7 @@
                                 <span class="info-box-icon"><i class="fas fa-users"></i></span>
                                 <?php
                                 $sql = "SELECT COUNT(*) as jumlah_pelatih FROM aktor WHERE role = 'Admin'";
-                                $hasil = mysqli_query($koneksi, $sql);
+                                $hasil = mysqli_query($conn, $sql);
                                 $data = mysqli_fetch_assoc($hasil);
                                 $jumlah_pelatih = $data['jumlah_pelatih'];
                                 ?>
@@ -93,7 +93,7 @@
                                 <span class="info-box-icon"><i class="fas fa-book"></i></span>
                                 <?php
                                 $sql1 = "SELECT COUNT(*) as jumlah_materi from materi";
-                                $hasil2 = mysqli_query($koneksi, $sql1);
+                                $hasil2 = mysqli_query($conn, $sql1);
                                 $data4 = mysqli_fetch_assoc($hasil2);
                                 $jumlah_materi = $data4['jumlah_materi'];
                                 ?>
@@ -111,7 +111,7 @@
                             <div class="small-box bg-info">
                                 <?php
                                 $sql2 = "SELECT COUNT(*) as seni FROM aktor JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan WHERE jurusan.id_jurusan = 3 AND aktor.role = 'Siswa';";
-                                $hasil2 = mysqli_query($koneksi, $sql2);
+                                $hasil2 = mysqli_query($conn, $sql2);
                                 $data = mysqli_fetch_assoc($hasil2);
                                 $jumlahSiswaSeni = $data['seni'];
                                 ?>
@@ -130,7 +130,7 @@
                             <div class="small-box bg-success">
                                 <?php
                                 $sql3 = "SELECT COUNT(*) as tanding FROM aktor JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan WHERE jurusan.id_jurusan = 2 AND aktor.role = 'Siswa';";
-                                $hasil3 = mysqli_query($koneksi, $sql3);
+                                $hasil3 = mysqli_query($conn, $sql3);
                                 $data3 = mysqli_fetch_assoc($hasil3);
                                 $jumlahSiswaTanding = $data3['tanding'];
                                 ?>
@@ -149,7 +149,7 @@
                             <div class="small-box bg-warning">
                                 <?php
                                 $sql4 = "SELECT COUNT(*) as belum FROM aktor JOIN jurusan ON aktor.jurusan_id = jurusan.id_jurusan WHERE jurusan.id_jurusan = 1 AND aktor.role = 'Siswa';";
-                                $hasil4 = mysqli_query($koneksi, $sql4);
+                                $hasil4 = mysqli_query($conn, $sql4);
                                 $data4 = mysqli_fetch_assoc($hasil4);
                                 $BelumMenentukan = $data4['belum'];
                                 ?>

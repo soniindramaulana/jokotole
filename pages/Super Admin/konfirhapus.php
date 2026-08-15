@@ -1,5 +1,5 @@
 <?php
-require_once "../config.php";
+include_once '../Koneksi.php';
 
 if (isset($_POST['berita_id'])) {
     $berita_id = $_POST['berita_id'];
